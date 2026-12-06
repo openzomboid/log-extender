@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## Added
+- Added commands server logger (WIP).
+
 ## [v0.16.2] - 2026-11-26
 ### Fixed
 - Fixed items batch logs.
