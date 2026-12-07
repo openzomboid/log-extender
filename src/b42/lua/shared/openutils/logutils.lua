@@ -24,6 +24,7 @@ local _logutils = {
         safehouse = "safehouse",
         craft = "craft",
         animal = "animal",
+        command = "command",
 
         admin = "admin",
         user = "user",
