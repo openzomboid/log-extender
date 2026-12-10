@@ -20,5 +20,7 @@
     "Sandbox_FactionsDumper": "Сохранять все фракции",
     "Sandbox_FactionsDumper_option1": "Отключено",
     "Sandbox_FactionsDumper_option2": "Каждые 10 игровых минут (часто)",
-    "Sandbox_FactionsDumper_option3": "Каждый 1 игровой час (нормально)"
+    "Sandbox_FactionsDumper_option3": "Каждый 1 игровой час (нормально)",
+
+    "Sandbox_CommandsLogger": "Включить логи _command.txt (рекомендуется установка мода Server Tweaker)"
 }

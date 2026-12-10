@@ -92,3 +92,10 @@ option LogExtender.FactionsDumper {
   page        = LogExtender,
   translation = FactionsDumper,
 }
+
+option LogExtender.CommandsLogger {
+  type        = boolean,
+  default     = false,
+  page        = LogExtender,
+  translation = CommandsLogger
+}
