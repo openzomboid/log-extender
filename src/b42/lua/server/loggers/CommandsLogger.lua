@@ -23,13 +23,21 @@ function CommandsLogger.OnClientCommand(module, command, character, args)
     if not character then return end
 
     local username = character:getUsername()
-    local steamID = OnlinePlayersCache and OnlinePlayersCache.GetSteamID(username) or "00000000000000000"
-
-    logger.Debug("CommandsLogger: onClientCommand", { module = module, command = command, username = username })
+    local steamID = ""
+    if OnlinePlayersCache then
+        steamID = OnlinePlayersCache.GetSteamID(username)
+        if not steamID or steamID == "" then
+            steamID = "00000000000000000"
+        end
+    end
 
     local action = "send command"
 
-    local prefix = steamID .. ' "' .. username .. '" ' .. action .. ' '
+    local prefix = steamID
+    if prefix ~= "" then
+        prefix = prefix .. " "
+    end
+    prefix = prefix .. '"' .. username .. '" ' .. action .. ' '
 
     local location = logutils.GetLocation(character)
 
