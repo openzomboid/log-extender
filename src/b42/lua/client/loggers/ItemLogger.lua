@@ -279,6 +279,7 @@ function ItemLogger.OnDropItemPerform(self)
     return ItemLogger.OriginalFunctions.ISDropItemAction_perform(self)
 end
 
+-- TODO: Try rewrite with ISDropWorldItemAction:complete
 function ItemLogger.OnDropWorldItemPerform(self)
     if ItemLogger.IsEnabledOnServer() and self.character and self.character:isLocalPlayer() and self.item then
         local location = self.sq and logutils.GetLocation(self.sq) or logutils.GetLocation(self.character)
