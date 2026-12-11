@@ -4,11 +4,6 @@
 -- that can be found in the LICENSE file.
 --
 
-require "TimedActions/ISInventoryTransferAction"
-require "TimedActions/ISDropWorldItemAction"
-require "TimedActions/ISDropItemAction"
-require "TimedActions/ISGrabItemAction"
-
 local logger = ConsoleLogger and ConsoleLogger.new() or {
     Debug = function(msg) print("ConsoleLogger DEBUG: " .. tostring(msg)) end
 }
@@ -279,41 +274,49 @@ function ItemLogger.OnDropItemPerform(self)
     return ItemLogger.OriginalFunctions.ISDropItemAction_perform(self)
 end
 
--- TODO: Try rewrite with ISDropWorldItemAction:complete
-function ItemLogger.OnDropWorldItemPerform(self)
-    if ItemLogger.IsEnabledOnServer() and self.character and self.character:isLocalPlayer() and self.item then
-        local location = self.sq and logutils.GetLocation(self.sq) or logutils.GetLocation(self.character)
-        local fullType = self.item:getFullType()
+function ItemLogger.OnDropWorldItemStop(self)
+    ItemLogger.OriginalFunctions.ISDropWorldItemAction_stop(self)
 
-        if self.isPlaceItem then
-            local surfaceName = "surface"
+    local character = self.character
+    if ItemLogger.IsEnabledOnServer() and character and character:isLocalPlayer() then
+        if ItemLogger.IsPlacingAlreadyStopped then
+            ItemLogger.IsPlacingAlreadyStopped = false
+            return
+        end
 
-            if self.sq then
-                local objects = self.sq:getObjects()
-                if objects then
-                    for i = 0, objects:size() - 1 do
-                        local obj = objects:get(i)
-                        if obj and obj.getContainerName and obj:getContainerName() and obj:getContainerName() ~= "" then
-                            surfaceName = obj:getContainerName()
-                            break
-                        elseif obj and obj.getSprite and obj:getSprite() and obj:getSprite():getName() then
-                            local sName = obj:getSprite():getName()
-                            if sName:find("table") or sName:find("counter") or sName:find("desk") then
-                                surfaceName = sName
+        local delta = self.getJobDelta and self:getJobDelta() or 0
+
+        if delta >= 0.99 or (self.maxTime and self.currentTime and self.currentTime >= self.maxTime - 1) then
+            local location = self.sq and logutils.GetLocation(self.sq) or logutils.GetLocation(self.character)
+            local fullType = self.item:getFullType()
+
+            if self.isPlaceItem then
+                local surfaceName = "surface"
+
+                if self.sq then
+                    local objects = self.sq:getObjects()
+                    if objects then
+                        for i = 0, objects:size() - 1 do
+                            local obj = objects:get(i)
+                            if obj and obj.getContainerName and obj:getContainerName() and obj:getContainerName() ~= "" then
+                                surfaceName = obj:getContainerName()
                                 break
+                            elseif obj and obj.getSprite and obj:getSprite() and obj:getSprite():getName() then
+                                local sName = obj:getSprite():getName()
+                                if sName:find("table") or sName:find("counter") or sName:find("desk") then
+                                    surfaceName = sName
+                                    break
+                                end
                             end
                         end
                     end
                 end
-            end
 
-            ItemLogger.QueueItem("placed on " .. surfaceName, fullType, location)
-        else
-            ItemLogger.QueueItem("dropped on floor", fullType, location)
+                ItemLogger.IsPlacingAlreadyStopped = true
+                ItemLogger.QueueItem("placed on " .. surfaceName, fullType, location)
+            end
         end
     end
-
-    return ItemLogger.OriginalFunctions.ISDropWorldItemAction_perform(self)
 end
 
 function ItemLogger.OnGrabItemPerform(self)
@@ -370,9 +373,9 @@ function ItemLogger.InitHooks()
         ISDropItemAction.perform = ItemLogger.OnDropItemPerform
     end
 
-    if ISDropWorldItemAction and ISDropWorldItemAction.perform then
-        ItemLogger.OriginalFunctions.ISDropWorldItemAction_perform = ISDropWorldItemAction.perform
-        ISDropWorldItemAction.perform = ItemLogger.OnDropWorldItemPerform
+    if ISDropWorldItemAction and ISDropWorldItemAction.stop then
+        ItemLogger.OriginalFunctions.ISDropWorldItemAction_stop = ISDropWorldItemAction.stop
+        ISDropWorldItemAction.stop = ItemLogger.OnDropWorldItemStop
     end
 
     if ISGrabItemAction and ISGrabItemAction.perform then

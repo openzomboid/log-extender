@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 
 ## Added
 - Added commands server logger (WIP).
+- Added "Place Item" logs.
 
 ## [v0.16.2] - 2026-11-26
 ### Fixed
