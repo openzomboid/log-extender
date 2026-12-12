@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [v0.17.0] - 2026-12-12
 ## Added
 - Added commands server logger (WIP).
 - Added "Place Item" logs.
@@ -208,7 +209,8 @@ All notable changes to this project will be documented in this file.
 ### Added
 - Add basic implementation.
 
-[Unreleased]: https://github.com/openzomboid/log-extender/compare/v0.16.2...HEAD
+[Unreleased]: https://github.com/openzomboid/log-extender/compare/v0.17.0...HEAD
+[v0.16.2]: https://github.com/openzomboid/log-extender/compare/v0.16.1...v0.17.0
 [v0.16.2]: https://github.com/openzomboid/log-extender/compare/v0.16.1...v0.16.2
 [v0.16.1]: https://github.com/openzomboid/log-extender/compare/v0.16.0...v0.16.1
 [v0.16.0]: https://github.com/openzomboid/log-extender/compare/v0.15.0...v0.16.0

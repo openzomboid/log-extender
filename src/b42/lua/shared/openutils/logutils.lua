@@ -11,7 +11,7 @@ local logger = ConsoleLogger and ConsoleLogger.new() or {
 }
 
 local _logutils = {
-    version = "0.16.0", -- in semantic versioning (http://semver.org/)
+    version = "0.17.0", -- in semantic versioning (http://semver.org/)
     pzversion = getCore():getVersionNumber(),
 
     -- Placeholders for Project Zomboid log file names.
